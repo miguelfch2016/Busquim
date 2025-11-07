@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>BusquimGPT</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #chatbox{
+    width: 80%;
+    max-width:600px;
+    margin:20px auto;
+    background:#fff;
+    border-radius:8px;
+    padding:10px;
+    min-height:300px;
+    overflow-y:auto;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    text-align:left;
+  }
+  #userInput{
+    width:70%;
+    padding:8px;
+    border-radius:20px;
+    border:2px solid #1a73e8;
+    outline:none;
+  }
+  #sendBtn{
+    padding:8px 12px;
+    border:none;
+    border-radius:20px;
+    background:#1a73e8;
+    color:white;
+    cursor:pointer;
+  }
+  .message{
+    margin:5px 0;
+    padding:6px 10px;
+    border-radius:6px;
+  }
+  .user{background:#d1e7ff; text-align:right;}
+  .bot{background:#e6f7ff;}
+</style>
+</head>
+<body>
+<h1>💬 BusquimGPT</h1>
+
+<div id="chatbox"></div>
+
+<div style="text-align:center;margin-top:10px;">
+  <input type="text" id="userInput" placeholder="Escreva aqui...">
+  <button id="sendBtn">Enviar</button>
+</div>
+
+<script>
+const chatbox = document.getElementById('chatbox');
+const input = document.getElementById('userInput');
+const btn = document.getElementById('sendBtn');
+
+const respostas = [
+  "Oi! 😄 Como posso ajudar?",
+  "Haha, que engraçado! 😂",
+  "Interessante... conte mais!",
+  "Hmm, não tenho certeza disso.",
+  "Uau, que ideia legal!",
+  "Você está se divertindo com o BusquimGPT? 😎"
+];
+
+function enviar(){
+  const texto = input.value.trim();
+  if(!texto) return;
+  const userMsg = document.createElement('div');
+  userMsg.className='message user';
+  userMsg.textContent = texto;
+  chatbox.appendChild(userMsg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+  input.value='';
+
+  setTimeout(()=>{
+    const botMsg = document.createElement('div');
+    botMsg.className='message bot';
+    botMsg.textContent = respostas[Math.floor(Math.random()*respostas.length)];
+    chatbox.appendChild(botMsg);
+    chatbox.scrollTop = chatbox.scrollHeight;
+  },500);
+}
+
+btn.addEventListener('click', enviar);
+input.addEventListener('keypress', e=>{if(e.key==='Enter') enviar();});
+</script>
+</body>
+</html>

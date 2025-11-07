@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Busquim</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🔍 Busquim</h1>
+
+<div>
+  <input type="text" id="query" placeholder="Pesquise no Busquim...">
+  <button onclick="buscar()">Buscar</button>
+</div>
+
+<div style="margin-top:50px;">
+  <button onclick="window.location.href='busquimtube.html'">🎥 BusquimTube</button>
+  <button onclick="window.location.href='busquimgpt.html'">💬 BusquimGPT</button>
+</div>
+
+<script>
+function buscar(){
+  const termo = document.getElementById('query').value.trim();
+  if(termo){
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(termo)}`,'_blank');
+  }else{
+    alert('Digite algo para pesquisar!');
+  }
+}
+</script>
+</body>
+</html>
